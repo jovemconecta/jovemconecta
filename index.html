@@ -146,7 +146,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amarelo);outline-of
 :root[data-theme=dark] .passou{background:#21104a}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .passou{background:#21104a}}
 .passou .wrap{display:grid;gap:36px}
-.falas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.falas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:1100px) and (min-width:601px){.falas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fala{display:grid;grid-template-rows:1fr auto;gap:16px;text-decoration:none;color:inherit;border-radius:28px}
 .quem i img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .fala blockquote{margin:0;background:var(--bg);border-radius:28px 28px 28px 6px;padding:20px 22px;font-size:15.5px;min-height:0;color:var(--ink);box-shadow:8px 8px 0 var(--laranja)}
@@ -258,7 +259,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amarelo);outline-of
   .abertura .wrap,.conecta .wrap,.yt .wrap,.rodape .wrap{grid-template-columns:minmax(0,1fr)}
   .palco{width:100%;max-width:460px;margin-inline:auto}
   .crachas{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .falas,.fatos{grid-template-columns:minmax(0,1fr)}
+  .fatos{grid-template-columns:minmax(0,1fr)}
   .grade-insta{grid-template-columns:repeat(3,minmax(0,1fr))}
   .cabeca{grid-template-columns:minmax(0,1fr)}
 }
@@ -514,6 +515,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amarelo);outline-of
     {texto:'A Agência Jovem Conecta transformou minha trajetória, desenvolveu minhas habilidades na fotografia e abriu portas profissionais. Sou grato ao Colégio Carlina e à Agência Jovem Conecta por essa oportunidade e por todos os aprendizados que levarei para a vida.',nome:'Gabriel Araújo (Polar)',turma:'Ex-integrante da Jovem Conecta',foto:'assets/depoimentos/gabriel-polar.jpg',insta:''},
     {texto:'Viver três anos na Agência de Notícias Jovem Conecta foi uma das melhores experiências da minha vida. Levo para sempre as amizades, os ensinamentos e a dedicação do Lucas, que foi e continua sendo meu orientador. Só tenho a agradecer pela oportunidade de crescer no Colégio Carlina.',nome:'Renan Gabriel',turma:'Ex-integrante da Jovem Conecta',foto:'assets/depoimentos/renan.jpg',insta:''},
       {texto:'Participar da Agência de Notícias do Colégio Carlina foi uma experiência incrível. Foi muito bom fazer parte de momentos especiais, registrar acontecimentos e mostrar um pouquinho do que acontece na nossa escola. Me senti realizada por estar fazendo algo de que gosto e, acima de tudo, por ter vivido essa experiência tão especial.',nome:'Camila Sobral',turma:'Ex-integrante da Jovem Conecta',foto:'assets/depoimentos/camila.jpg',insta:''},
+    {texto:'Viver essa experiência de comunicação dentro da escola foi muito enriquecedor. Aprendi a importância de ouvir, trabalhar em equipe e transmitir informações de forma clara e responsável. O que mais me marcou foi poder participar de perto da rotina escolar, conhecer histórias e dar visibilidade às experiências dos estudantes. Levo comigo muito aprendizado e a certeza de que a comunicação tem um papel importante na educação.',nome:'Gabriel Gonçalves',turma:'Ex-integrante da Jovem Conecta',foto:'assets/depoimentos/gabriel-goncalves.jpg',insta:''},
   ].sort((x,y)=>x.nome.localeCompare(y.nome,'pt-BR'));
   document.getElementById('falas').innerHTML=ex.map(e=>`<${e.insta?`a href="${e.insta}"`:'div'} class="fala${e.vazio?' vazia':''}"><blockquote>${e.vazio?'':'“'}${e.texto}${e.vazio?'':'”'}</blockquote><div class="quem"><i>${e.foto?`<img src="${e.foto}" alt="${e.nome}">`:''}</i><div><b>${e.nome}</b><small>${e.turma}</small></div></div></${e.insta?'a':'div'}>`).join('');
 
