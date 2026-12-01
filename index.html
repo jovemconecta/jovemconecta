@@ -632,7 +632,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amarelo);outline-of
   const CANAL_ID='UCckpdx2DFeawPpEG-VJjC6w'; /* @CarlinaCast */
   if(CANAL_ID&&location.hostname.endsWith('jovemconecta.com.br')){
     const lista='UULF'+CANAL_ID.slice(2);
-    document.getElementById('player').innerHTML=`<iframe src="https://www.youtube.com/embed/videoseries?list=${lista}" title="Último vídeo do CarlinaCast" allowfullscreen></iframe>`;
+    document.getElementById('player').innerHTML=`<iframe src="https://www.youtube.com/embed?listType=playlist&list=${lista}" title="Último vídeo do CarlinaCast" allowfullscreen></iframe>`;
   }
 }
 </script>
