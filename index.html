@@ -628,10 +628,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amarelo);outline-of
   lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)mostra(atual+(dx<0?1:-1));x0=null});
 
   /* Quando o site for para o domínio próprio, basta preencher o ID do canal:
-     o player mostra a lista de envios do canal, sempre do vídeo mais novo para o mais antigo. */
+     o player mostra só os vídeos completos do canal (lista UULF, sem Shorts), do mais novo para o mais antigo. */
   const CANAL_ID='UCckpdx2DFeawPpEG-VJjC6w'; /* @CarlinaCast */
   if(CANAL_ID&&location.hostname.endsWith('jovemconecta.com.br')){
-    const lista='UU'+CANAL_ID.slice(2);
+    const lista='UULF'+CANAL_ID.slice(2);
     document.getElementById('player').innerHTML=`<iframe src="https://www.youtube.com/embed/videoseries?list=${lista}" title="Último vídeo do CarlinaCast" allowfullscreen></iframe>`;
   }
 }
