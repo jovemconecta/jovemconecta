@@ -18,7 +18,8 @@
   document.addEventListener('click',function(e){
     var reel=e.target.closest('.reel');
     if(reel){ev('abriu_reels',{secao:secao(reel),destino:reel.getAttribute('href')||''});return}
-    if(e.target.closest('.foto-momento,.cracha,.mural .fx')){ev('abriu_foto',{secao:secao(e.target)});return}
+    if(e.target.closest('.cracha')){ev('abriu_foto_equipe',{secao:'equipe'});return}
+    if(e.target.closest('.foto-momento,.mural .fx')){ev('abriu_foto',{secao:secao(e.target)});return}
     var a=e.target.closest('a[href]');if(!a)return;
     var h=a.getAttribute('href'),txt=(a.textContent||a.getAttribute('aria-label')||'').trim().slice(0,60),p={secao:secao(a),texto:txt,destino:h};
     if(/wa\.me|whatsapp/.test(h))ev('clique_whatsapp',p);
@@ -27,6 +28,29 @@
     else if(h.charAt(0)==='#')ev(a.closest('nav')?'clique_menu':'clique_botao',p);
     else ev('clique_link_externo',p);
   },true);
+  /* Leitura: conta quando a pessoa fica pelo menos 4 segundos com a seção na tela (uma vez por visita). */
+  var leituras={agencia:'leu_historia',"jovem-conecta":'leu_historia',equipe:'viu_equipe',"quem-passou":'leu_depoimentos',youtube:'viu_secao_youtube',instagram:'viu_secao_instagram',momentos:'viu_momentos'},vistos={};
+  addEventListener('DOMContentLoaded',function(){
+    if(!('IntersectionObserver' in window))return;
+    var tempo={};
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){var id=en.target.id;
+      if(en.isIntersecting){tempo[id]=setTimeout(function(){var nome=leituras[id];if(!vistos[nome]){vistos[nome]=1;ev(nome,{secao:id})}io.unobserve(en.target)},4000)}
+      else clearTimeout(tempo[id])})},{threshold:.4});
+    Object.keys(leituras).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+  });
+  /* Vídeo do YouTube: conta o play e quando a pessoa assiste até a metade e até o fim. */
+  window.jcVideo=function(iframe){
+    var t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);
+    var marcou={};
+    window.onYouTubeIframeAPIReady=function(){
+      var pl=new YT.Player(iframe,{events:{onStateChange:function(e){
+        var d=pl.getVideoData?pl.getVideoData():{},p={secao:'youtube',video:(d&&d.title)||''};
+        if(e.data===1&&!marcou.play){marcou.play=1;ev('assistiu_video',p);
+          var iv=setInterval(function(){try{var f=pl.getCurrentTime()/pl.getDuration();if(f>=.5&&!marcou.meio){marcou.meio=1;ev('assistiu_video_metade',p)}if(f>=.95){clearInterval(iv)}}catch(x){}},5000)}
+        if(e.data===0&&!marcou.fim){marcou.fim=1;ev('assistiu_video_completo',p)}
+      }}});
+    };
+  };
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -652,7 +676,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amarelo);outline-of
   const CANAL_ID='UCckpdx2DFeawPpEG-VJjC6w'; /* @CarlinaCast */
   if(CANAL_ID&&location.hostname.endsWith('jovemconecta.com.br')){
     const lista='UULF'+CANAL_ID.slice(2);
-    document.getElementById('player').innerHTML=`<iframe src="https://www.youtube.com/embed?listType=playlist&list=${lista}" title="Último vídeo do CarlinaCast" allowfullscreen></iframe>`;
+    document.getElementById('player').innerHTML=`<iframe id="yt-frame" src="https://www.youtube.com/embed?listType=playlist&list=${lista}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="Último vídeo do CarlinaCast" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    if(window.jcVideo)window.jcVideo(document.getElementById('yt-frame'));
   }
 }
 </script>
