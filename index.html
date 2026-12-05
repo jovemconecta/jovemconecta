@@ -5,6 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agência Jovem Conecta</title>
 <meta name="description" content="Agência Jovem Conecta, a agência de notícias do Colégio Estadual Carlina Barbosa de Deus, em Paulo Afonso (BA). A voz estudantil.">
+<script>
+/* Google Analytics: preencha GA_ID com o código da propriedade (G-XXXXXXXXXX). Vazio = desligado. */
+(function(){
+  var GA_ID='';
+  if(!GA_ID||!/jovemconecta\.com\.br$/.test(location.hostname))return;
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+  gtag('js',new Date());gtag('config',GA_ID);
+  var ev=function(nome,p){gtag('event',nome,p)};
+  var secao=function(el){var s=el.closest('section,header,footer,nav,[role=dialog]');return s?(s.id||s.getAttribute('aria-label')||s.className.split(' ')[0]||s.tagName.toLowerCase()):'pagina'};
+  document.addEventListener('click',function(e){
+    var reel=e.target.closest('.reel');
+    if(reel){ev('abriu_reels',{secao:secao(reel),destino:reel.getAttribute('href')||''});return}
+    if(e.target.closest('.foto-momento,.cracha,.mural .fx')){ev('abriu_foto',{secao:secao(e.target)});return}
+    var a=e.target.closest('a[href]');if(!a)return;
+    var h=a.getAttribute('href'),txt=(a.textContent||a.getAttribute('aria-label')||'').trim().slice(0,60),p={secao:secao(a),texto:txt,destino:h};
+    if(/wa\.me|whatsapp/.test(h))ev('clique_whatsapp',p);
+    else if(/youtube\.com|youtu\.be/.test(h))ev('clique_youtube',p);
+    else if(/instagram\.com/.test(h))ev(/colegiocarlina/.test(h)?'clique_instagram_carlina':'clique_instagram_agencia',p);
+    else if(h.charAt(0)==='#')ev(a.closest('nav')?'clique_menu':'clique_botao',p);
+    else ev('clique_link_externo',p);
+  },true);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;700&family=Allura&display=swap" rel="stylesheet">
